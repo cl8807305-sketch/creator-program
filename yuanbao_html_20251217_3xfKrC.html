@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIReel Creator Program | 创作者合作计划</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #4dabf7;
+            --light-blue: #a5d8ff;
+            --lighter-blue: #e7f5ff;
+            --accent-blue: #339af0;
+            --dark-blue: #1c7ed6;
+            --gradient-blue: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
+            --gradient-light: linear-gradient(135deg, #a5d8ff 0%, #74c0fc 100%);
+            --text-dark: #333;
+            --text-light: #666;
+            --text-white: #fff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border-radius: 20px;
+        }
+        
+        html[dir="rtl"] {
+            /* 阿拉伯语从右到左支持 */
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f8fbff;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部和语言切换 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+        }
+        
+        .logo i {
+            color: var(--accent-blue);
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+            background-color: var(--lighter-blue);
+            padding: 5px;
+            border-radius: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .lang-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .lang-btn.active {
+            background: var(--gradient-blue);
+            color: white;
+        }
+        
+        /* 图片展示区域 */
+        .images-section {
+            margin: 40px 0 60px;
+        }
+        
+        .images-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+        }
+        
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .image-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .image-placeholder {
+            height: 250px;
+            background: var(--lighter-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .image-desc {
+            padding: 20px;
+        }
+        
+        .image-desc h3 {
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        
+        /* 主要内容 */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .spots-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--lighter-blue);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-top: 20px;
+        }
+        
+        /* 福利部分 */
+        .highlight {
+            background: var(--gradient-light);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            color: white;
+            margin: 30px 0 50px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        /* 深情按钮样式 */
+        .deep-feeling-btn {
+            display: block;
+            margin: 40px auto;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.4em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        .deep-feeling-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.6);
+        }
+        
+        /* 表单部分 */
+        .apply-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+        
+        .cta-button {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(77, 171, 247, 0.4);
+        }
+        
+        /* 其他部分样式 */
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .criteria-item {
+            background: var(--lighter-blue);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .rules {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+            margin-top: 30px;
+        }
+        
+        .rules h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+        
+        .progress-container {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin: 20px 0 40px;
+            height: 20px;
+        }
+        
+        .progress-bar {
+            background: var(--gradient-blue);
+            height: 100%;
+            border-radius: 10px;
+            width: 70%; /* 模拟30个名额中已申请21个 */
+            transition: width 1s ease;
+        }
+        
+        /* 分享功能 */
+        .share-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: var(--lighter-blue);
+            border-radius: var(--border-radius);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            background: white;
+            color: var(--dark-blue);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            .subtitle { font-size: 1.2em; }
+            .container { padding: 10px; }
+            .section, .apply-form, .highlight { padding: 20px; }
+            .benefits-grid, .images-grid { grid-template-columns: 1fr; }
+            .language-switcher { margin-top: 15px; }
+            .images-title { font-size: 1.8rem; }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部和语言切换 -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>AIReel</span>
+            </div>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ko">한국어</button>
+                <button class="lang-btn" data-lang="ja">日本語</button>
+                <button class="lang-btn" data-lang="it">Italiano</button>
+                <button class="lang-btn" data-lang="ar">العربية</button>
+            </div>
+        </header>
+
+        <!-- 图片展示区域 -->
+        <section class="images-section">
+            <h2 class="images-title" data-lang-key="images-title">创作者作品展示</h2>
+            <div class="images-grid">
+                <div class="image-card fade-in">
+                    <div class="image-placeholder">
+                        <i class="fas fa-gamepad" style="font-size: 3rem; margin-right: 15px;"></i>
+                        <span>游戏派对场景</span>
+                    </div>
+                    <div class="image-desc">
+                        <h3 data-lang-key="image1-title">温馨的游戏派对</h3>
+                        <p data-lang-key="image1-desc">AI生成的室内游戏场景，水果朋友们在玩视频游戏，充满欢乐与温馨氛围。</p>
+                    </div>
+                </div>
+                <div class="image-card fade-in">
+                    <div class="image-placeholder">
+                        <i class="fas fa-sleigh" style="font-size: 3rem; margin-right: 15px;"></i>
+                        <span>圣诞老人场景</span>
+                    </div>
+                    <div class="image-desc">
+                        <h3 data-lang-key="image2-title">圣诞夜空之旅</h3>
+                        <p data-lang-key="image2-desc">圣诞老人乘坐雪橇穿越极光夜空，为山下小镇送去礼物，梦幻而宁静的冬日场景。</p>
+                    </div>
+                </div>
+                <div class="image-card fade-in">
+                    <div class="image-placeholder">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-right: 15px;"></i>
+                        <span>超市购物场景</span>
+                    </div>
+                    <div class="image-desc">
+                        <h3 data-lang-key="image3-title">葡萄牙超市日常</h3>
+                        <p data-lang-key="image3-desc">超市收银员Cristiano正在为顾客结账，展示了AI生成的真实生活场景。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 进度条 -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="hero">
+            <h1 data-lang-key="title">AIReel 创作者合作计划</h1>
+            <p class="subtitle" data-lang-key="subtitle">🚀 仅限 30 名创作者 | 先到先得 | 立即获得价值 $50 的算力</p>
+            <div class="spots-counter">
+                <i class="fas fa-bolt"></i>
+                <span data-lang-key="spots-left">仅剩 9 个名额！</span>
+            </div>
+        </div>
+
+        <!-- 福利部分 -->
+        <div class="highlight">
+            <h2 data-lang-key="benefits-title">🎉 专属创作者福利</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3><i class="fas fa-gem"></i> <span data-lang-key="benefit1-title">5,000 创作积分</span></h3>
+                    <p data-lang-key="benefit1-desc">价值 $50 的AI算力，永不过期，可生成 50+ 高质量视频内容</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-money-bill-wave"></i> <span data-lang-key="benefit2-title">20% 推广佣金</span></h3>
+                    <p data-lang-key="benefit2-desc">首单 + 最长 12 个月续费佣金，适用于所有订阅等级</p>
+                </div>
+                <div class="benefit-card">
+                    <h3><i class="fas fa-crown"></i> <span data-lang-key="benefit3-title">专属创作者身份</span></h3>
+                    <p data-lang-key="benefit3-desc">专属Discord身份 + 官网"创世创作者"展示 + 优先体验新功能</p>
+                </div>
+            </div>
+            
+            <!-- 深情按钮 -->
+            <button id="deepFeelingBtn" class="deep-feeling-btn">
+                <i class="fas fa-heart"></i> <span data-lang-key="deep-feeling-btn">立即加入创作者计划</span>
+            </button>
+        </div>
+
+        <!-- 申请条件 -->
+        <div class="section">
+            <h2 data-lang-key="criteria-title">🚀 申请条件（简单快捷）</h2>
+            <ul style="font-size: 1.1em; line-height: 2; margin-left: 20px;">
+                <li><strong data-lang-key="criteria1">必须：</strong> <span data-lang-key="criteria1-desc">提交至少 3 个AI作品链接（X/YouTube/Discord等平台均可）</span></li>
+                <li><strong data-lang-key="criteria2">必须：</strong> <span data-lang-key="criteria2-desc">1 句加入动机（为什么想使用我们的多模型AI平台？）</span></li>
+                <li><strong data-lang-key="criteria3">优先：</strong> <span data-lang-key="criteria3-desc">任一社交媒体粉丝 ≥100（X/YouTube/TikTok/Instagram等）</span></li>
+                <li><strong data-lang-key="criteria4">潜力名额：</strong> <span data-lang-key="criteria4-desc">粉丝数 < 100 但作品优秀（限 5 名创作者）</span></li>
+            </ul>
+        </div>
+
+        <!-- 体验期 -->
+        <div class="section">
+            <h2 data-lang-key="trial-title">📊 2 周体验期（多做多得）</h2>
+            <p data-lang-key="trial-desc1"><strong>入围后立即获得 2,500 积分</strong>，2 周内完成<strong>任意 2 项任务</strong>即可获得剩余 2,500 积分：</p>
+            <div class="criteria-grid">
+                <div class="criteria-item">
+                    <strong>✅ <span data-lang-key="trial1">活跃使用</span></strong><br>
+                    <span data-lang-key="trial1-desc">登录 ≥5 次 + 使用 ≥80% 的积分</span>
+                </div>
+                <div class="criteria-item">
+                    <strong>✅ <span data-lang-key="trial2">内容分享</span></strong><br>
+                    <span data-lang-key="trial2-desc">在Discord #创作者展示 频道发布 ≥2 个作品</span>
+                </div>
+                <div class="criteria-item">
+                    <strong>✅ <span data-lang-key="trial3">推荐效果</span></strong><br>
+                    <span data-lang-key="trial3-desc">获得 ≥20 次链接点击 或 ≥2 个注册</span>
+                </div>
+            </div>
+            <p style="font-size: 0.95em; color: #666; margin-top: 15px;">
+                <em data-lang-key="trial-note">即使未达成目标也没关系：保留基础试用资格，继续赚取佣金！</em>
+            </p>
+        </div>
+
+        <!-- 佣金规则 -->
+        <div class="section">
+            <h2 data-lang-key="commission-title">💰 佣金规则（简单透明）</h2>
+            <ul style="font-size: 1.1em; line-height: 2; margin-left: 20px;">
+                <li data-lang-key="commission1">通过您的链接订阅 → <strong>立即获得 20% 佣金</strong></li>
+                <li data-lang-key="commission2">同一用户 12 个月内续费 → <strong>持续获得佣金</strong></li>
+                <li data-lang-key="commission3"><strong>每周账单更新</strong> → 月结提现（最低 $50）</li>
+                <li data-lang-key="commission4"><strong>30 天锁定期</strong> → 防止刷单，保护创作者收益</li>
+                <li data-lang-key="commission5"><strong>排除地区：</strong> IN/PK/BD/KZ 订单不计佣金</li>
+            </ul>
+        </div>
+
+        <!-- 主题挑战 -->
+        <div class="section">
+            <h2 data-lang-key="challenge-title">🏆 每月主题挑战</h2>
+            <p style="font-size: 1.2em;">
+                <strong data-lang-key="challenge-current">第一期："Runway 替代品测评"</strong><br>
+                <span data-lang-key="challenge-prizes">前三名：+10,000 积分 + 官方Twitter转发<br>
+                前十名：+5,000 积分 + Discord置顶展示</span>
+            </p>
+        </div>
+
+        <!-- 规则 -->
+        <div class="rules">
+            <h3>⚠️ <span data-lang-key="rules-title">公平规则（三次警告制度）</span></h3>
+            <p><strong data-lang-key="strike1">第一次警告：</strong> <span data-lang-key="strike1-desc">警告 + 扣除 1,000 积分</span><br>
+            <strong data-lang-key="strike2">第二次警告：</strong> <span data-lang-key="strike2-desc">暂停福利 1 周</span><br>
+            <strong data-lang-key="strike3">第三次警告：</strong> <span data-lang-key="strike3-desc">永久退出计划 + 追回佣金</span></p>
+            <p><strong data-lang-key="prohibited">禁止行为：</strong> <span data-lang-key="prohibited-desc">自购刷单、虚假宣传、搬运他人内容</span></p>
+        </div>
+
+        <!-- 申请表单 -->
+        <div id="applyForm" class="apply-form">
+            <h2 style="text-align: center; margin-bottom: 30px;" data-lang-key="apply-title">立即申请（仅限30个名额）</h2>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="discord_id" data-lang-key="form-discord">Discord 用户名 *</label>
+                    <input type="text" id="discord_id" name="discord_id" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" data-lang-key="form-email">电子邮箱 *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="platform" data-lang-key="form-platform">主要创作平台 *</label>
+                    <select id="platform" name="platform" required>
+                        <option value="" data-lang-key="form-select">请选择您的主要平台</option>
+                        <option value="twitter" data-lang-key="form-twitter">Twitter / X</option>
+                        <option value="youtube" data-lang-key="form-youtube">YouTube</option>
+                        <option value="tiktok" data-lang-key="form-tiktok">TikTok</option>
+                        <option value="instagram" data-lang-key="form-instagram">Instagram</option>
+                        <option value="other" data-lang-key="form-other">其他平台</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="work1" data-lang-key="form-work1">作品链接 1 *</label>
+                    <input type="url" id="work1" name="work1" required>
+                </div>
+                <div class="form-group">
+                    <label for="work2" data-lang-key="form-work2">作品链接 2 *</label>
+                    <input type="url" id="work2" name="work2" required>
+                </div>
+                <div class="form-group">
+                    <label for="work3" data-lang-key="form-work3">作品链接 3 *</label>
+                    <input type="url" id="work3" name="work3" required>
+                </div>
+                <div class="form-group">
+                    <label for="social_proof" data-lang-key="form-social">社交媒体证明（可选）</label>
+                    <input type="url" id="social_proof" name="social_proof">
+                </div>
+                <div class="form-group">
+                    <label for="motivation" data-lang-key="form-motivation">加入动机（一句话） *</label>
+                    <textarea id="motivation" name="motivation" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">
+                    <i class="fas fa-rocket"></i> <span data-lang-key="form-submit">提交申请 - 48小时内回复</span>
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9em;">
+                <span data-lang-key="contact">联系邮箱：</span> creators@aireel.ai | <span data-lang-key="contact-discord">Discord：</span> #creator-apply
+            </p>
+        </div>
+        
+        <!-- 分享功能 -->
+        <div class="share-section">
+            <h3 data-lang-key="share-title">分享此页面给其他创作者</h3>
+            <p data-lang-key="share-desc">将此创作者计划分享给朋友，邀请他们一起加入AI创作之旅！</p>
+            <div class="share-buttons">
+                <button class="share-btn" id="copyLinkBtn">
+                    <i class="fas fa-link"></i> <span data-lang-key="share-copy">复制链接</span>
+                </button>
+                <button class="share-btn" id="shareTwitterBtn">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+                <button class="share-btn" id="shareWhatsappBtn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="share-btn" id="shareTelegramBtn">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; color: var(--text-light);" data-lang-key="share-note">
+                此页面为独立网页，无需登录即可体验所有功能
+            </p>
+        </div>
+        
+        <footer>
+            <p>© 2023 AIReel. <span data-lang-key="footer">保留所有权利。这是一个名额有限的早期创作者计划。</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // 多语言支持
+        const translations = {
+            zh: {
+                "title": "AIReel 创作者合作计划",
+                "subtitle": "🚀 仅限 30 名创作者 | 先到先得 | 立即获得价值 $50 的算力",
+                "spots-left": "仅剩 9 个名额！",
+                "images-title": "创作者作品展示",
+                "image1-title": "温馨的游戏派对",
+                "image1-desc": "AI生成的室内游戏场景，水果朋友们在玩视频游戏，充满欢乐与温馨氛围。",
+                "image2-title": "圣诞夜空之旅",
+                "image2-desc": "圣诞老人乘坐雪橇穿越极光夜空，为山下小镇送去礼物，梦幻而宁静的冬日场景。",
+                "image3-title": "葡萄牙超市日常",
+                "image3-desc": "超市收银员Cristiano正在为顾客结账，展示了AI生成的真实生活场景。",
+                "benefits-title": "🎉 专属创作者福利",
+                "benefit1-title": "5,000 创作积分",
+                "benefit1-desc": "价值 $50 的AI算力，永不过期，可生成 50+ 高质量视频内容",
+                "benefit2-title": "20% 推广佣金",
+                "benefit2-desc": "首单 + 最长 12 个月续费佣金，适用于所有订阅等级",
+                "benefit3-title": "专属创作者身份",
+                "benefit3-desc": "专属Discord身份 + 官网'创世创作者'展示 + 优先体验新功能",
+                "deep-feeling-btn": "立即加入创作者计划",
+                "criteria-title": "🚀 申请条件（简单快捷）",
+                "criteria1": "必须：",
+                "criteria1-desc": "提交至少 3 个AI作品链接（X/YouTube/Discord等平台均可）",
+                "criteria2": "必须：",
+                "criteria2-desc": "1 句加入动机（为什么想使用我们的多模型AI平台？）",
+                "criteria3": "优先：",
+                "criteria3-desc": "任一社交媒体粉丝 ≥100（X/YouTube/TikTok/Instagram等）",
+                "criteria4": "潜力名额：",
+                "criteria4-desc": "粉丝数 < 100 但作品优秀（限 5 名创作者）",
+                "trial-title": "📊 2 周体验期（多做多得）",
+                "trial-desc1": "入围后立即获得 2,500 积分，2 周内完成任意 2 项任务即可获得剩余 2,500 积分：",
+                "trial1": "活跃使用",
+                "trial1-desc": "登录 ≥5 次 + 使用 ≥80% 的积分",
+                "trial2": "内容分享",
+                "trial2-desc": "在Discord #创作者展示 频道发布 ≥2 个作品",
+                "trial3": "推荐效果",
+                "trial3-desc": "获得 ≥20 次链接点击 或 ≥2 个注册",
+                "trial-note": "即使未达成目标也没关系：保留基础试用资格，继续赚取佣金！",
+                "commission-title": "💰 佣金规则（简单透明）",
+                "commission1": "通过您的链接订阅 → 立即获得 20% 佣金",
+                "commission2": "同一用户 12 个月内续费 → 持续获得佣金",
+                "commission3": "每周账单更新 → 月结提现（最低 $50）",
+                "commission4": "30 天锁定期 → 防止刷单，保护创作者收益",
+                "commission5": "排除地区：IN/PK/BD/KZ 订单不计佣金",
+                "challenge-title": "🏆 每月主题挑战",
+                "challenge-current": "第一期：'Runway 替代品测评'",
+                "challenge-prizes": "前三名：+10,000 积分 + 官方Twitter转发<br>前十名：+5,000 积分 + Discord置顶展示",
+                "rules-title": "公平规则（三次警告制度）",
+                "strike1": "第一次警告：",
+                "strike1-desc": "警告 + 扣除 1,000 积分",
+                "strike2": "第二次警告：",
+                "strike2-desc": "暂停福利 1 周",
+                "strike3": "第三次警告：",
+                "strike3-desc": "永久退出计划 + 追回佣金",
+                "prohibited": "禁止行为：",
+                "prohibited-desc": "自购刷单、虚假宣传、搬运他人内容",
+                "apply-title": "立即申请（仅限30个名额）",
+                "form-discord": "Discord 用户名 *",
+                "form-email": "电子邮箱 *",
+                "form-platform": "主要创作平台 *",
+                "form-select": "请选择您的主要平台",
+                "form-twitter": "Twitter / X",
+                "form-youtube": "YouTube",
+                "form-tiktok": "TikTok",
+                "form-instagram": "Instagram",
+                "form-other": "其他平台",
+                "form-work1": "作品链接 1 *",
+                "form-work2": "作品链接 2 *",
+                "form-work3": "作品链接 3 *",
+                "form-social": "社交媒体证明（可选）",
+                "form-motivation": "加入动机（一句话） *",
+                "form-submit": "提交申请 - 48小时内回复",
+                "contact": "联系邮箱：",
+                "contact-discord": "Discord：",
+                "share-title": "分享此页面给其他创作者",
+                "share-desc": "将此创作者计划分享给朋友，邀请他们一起加入AI创作之旅！",
+                "share-copy": "复制链接",
+                "share-note": "此页面为独立网页，无需登录即可体验所有功能",
+                "footer": "保留所有权利。这是一个名额有限的早期创作者计划。"
+            },
+            en: {
+                "title": "AIReel Creator Program",
+                "subtitle": "🚀 Limited to 30 Creators | First Come, First Served | Get $50 Worth of Computing Power",
+                "spots-left": "Only 9 spots left!",
+                "images-title": "Creator Works Showcase",
+                "image1-title": "Cozy Gaming Party",
+                "image1-desc": "AI-generated indoor gaming scene with fruit friends playing video games, full of joy and warmth.",
+                "image2-title": "Christmas Night Sky Journey",
+                "image2-desc": "Santa Claus rides a sleigh through the aurora-filled night sky, delivering gifts to the town below.",
+                "image3-title": "Portuguese Supermarket Daily",
+                "image3-desc": "Supermarket cashier Cristiano checking out for customers, showing AI-generated real-life scenes.",
+                "benefits-title": "🎉 Exclusive Creator Benefits",
+                "benefit1-title": "5,000 Creation Credits",
+                "benefit1-desc": "$50 worth of AI computing power, never expires, can generate 50+ high-quality videos",
+                "benefit2-title": "20% Promotion Commission",
+                "benefit2-desc": "First purchase + up to 12 months renewal commission, applies to all subscription tiers",
+                "benefit3-title": "Exclusive Creator Status",
+                "benefit3-desc": "Exclusive Discord role + 'Founding Creator' showcase on website + Early access to new features",
+                "deep-feeling-btn": "Join Creator Program Now",
+                "criteria-title": "🚀 Application Criteria (Simple & Quick)",
+                "criteria1": "Required:",
+                "criteria1-desc": "Submit at least 3 AI work links (X/YouTube/Discord, etc.)",
+                "criteria2": "Required:",
+                "criteria2-desc": "1 sentence motivation (Why do you want to use our multi-model AI platform?)",
+                "criteria3": "Priority:",
+                "criteria3-desc": "Any social media with ≥100 followers (X/YouTube/TikTok/Instagram, etc.)",
+                "criteria4": "Potential spots:",
+                "criteria4-desc": "Followers < 100 but with excellent work (limited to 5 creators)",
+                "trial-title": "📊 2-Week Trial Period (More Engagement, More Rewards)",
+                "trial-desc1": "Get 2,500 credits immediately after acceptance, complete any 2 tasks within 2 weeks to receive the remaining 2,500 credits:",
+                "trial1": "Active Usage",
+                "trial1-desc": "Log in ≥5 times + use ≥80% of credits",
+                "trial2": "Content Sharing",
+                "trial2-desc": "Post ≥2 works in Discord #creator-showcase channel",
+                "trial3": "Referral Results",
+                "trial3-desc": "Get ≥20 link clicks or ≥2 registrations",
+                "trial-note": "No worries if not achieved: Keep basic trial eligibility and continue earning commissions!",
+                "commission-title": "💰 Commission Rules (Simple & Transparent)",
+                "commission1": "Subscription through your link → Immediate 20% commission",
+                "commission2": "Same user renews within 12 months → Continuous commission",
+                "commission3": "Weekly billing updates → Monthly withdrawal (minimum $50)",
+                "commission4": "30-day lock-in period → Prevents fraud, protects creator earnings",
+                "commission5": "Excluded regions: IN/PK/BD/KZ orders do not count",
+                "challenge-title": "🏆 Monthly Theme Challenge",
+                "challenge-current": "First Edition: 'Runway Alternative Review'",
+                "challenge-prizes": "Top 3: +10,000 credits + official Twitter retweet<br>Top 10: +5,000 credits + Discord pin",
+                "rules-title": "Fair Rules (Three-Strike System)",
+                "strike1": "First strike:",
+                "strike1-desc": "Warning + deduct 1,000 credits",
+                "strike2": "Second strike:",
+                "strike2-desc": "Suspend benefits for 1 week",
+                "strike3": "Third strike:",
+                "strike3-desc": "Permanent removal from program + recover commissions",
+                "prohibited": "Prohibited:",
+                "prohibited-desc": "Self-purchase fraud, false advertising, copying others' content",
+                "apply-title": "Apply Now (Only 30 Spots)",
+                "form-discord": "Discord Username *",
+                "form-email": "Email *",
+                "form-platform": "Main Creation Platform *",
+                "form-select": "Please select your main platform",
+                "form-twitter": "Twitter / X",
+                "form-youtube": "YouTube",
+                "form-tiktok": "TikTok",
+                "form-instagram": "Instagram",
+                "form-other": "Other Platform",
+                "form-work1": "Work Link 1 *",
+                "form-work2": "Work Link 2 *",
+                "form-work3": "Work Link 3 *",
+                "form-social": "Social Media Proof (Optional)",
+                "form-motivation": "Motivation (One Sentence) *",
+                "form-submit": "Submit Application - Response within 48h",
+                "contact": "Contact:",
+                "contact-discord": "Discord:",
+                "share-title": "Share This Page with Other Creators",
+                "share-desc": "Share this creator program with friends and invite them to join the AI creation journey!",
+                "share-copy": "Copy Link",
+                "share-note": "This is a standalone webpage, no login required to experience all features",
+                "footer": "All rights reserved. This is a limited early creator program."
+            },
+            ko: {
+                "title": "AIReel 크리에이터 프로그램",
+                "subtitle": "🚀 30명 한정 | 선착순 | $50 상당의 컴퓨팅 파워 즉시 획득",
+                "spots-left": "단 9자리 남았습니다!",
+                "images-title": "크리에이터 작품 전시",
+                "image1-title": "아늑한 게임 파티",
+                "image1-desc": "과일 친구들이 비디오 게임을 즐기는 AI 생성 실내 게임 장면, 기쁨과 따뜻함이 가득합니다.",
+                "image2-title": "크리스마스 밤하늘 여행",
+                "image2-desc": "산타클로스가 오로라가 가득한 밤하늘을 썰매 타고 달리며 마을에 선물을 전달합니다.",
+                "image3-title": "포르투갈 슈퍼마켓 일상",
+                "image3-desc": "슈퍼마켓 계산원 크리스티아누가 고객을 위해 계산 중인 AI 생성 실제 생활 장면.",
+                "benefits-title": "🎉 독점 크리에이터 혜택",
+                "benefit1-title": "5,000 크리에딧",
+                "benefit1-desc": "$50 상당의 AI 컴퓨팅 파워, 만료일 없음, 50개 이상의 고품질 비디오 생성 가능",
+                "benefit2-title": "20% 프로모션 커미션",
+                "benefit2-desc": "첫 구매 + 최대 12개월 갱신 커미션, 모든 구독 등급에 적용",
+                "benefit3-title": "독점 크리에이터 지위",
+                "benefit3-desc": "독점 Discord 역할 + 웹사이트 '설립 크리에이터' 전시 + 신기능 조기 액세스",
+                "deep-feeling-btn": "지금 크리에이터 프로그램 참여",
+                "criteria-title": "🚀 지원 조건 (간단하고 빠름)",
+                "criteria1": "필수:",
+                "criteria1-desc": "최소 3개의 AI 작품 링크 제출 (X/YouTube/Discord 등)",
+                "criteria2": "필수:",
+                "criteria2-desc": "한 문장 동기 (왜 당신은 우리의 멀티 모델 AI 플랫폼을 사용하고 싶나요?)",
+                "criteria3": "우선 순위:",
+                "criteria3-desc": "팔로워 ≥100명인 소셜 미디어 (X/YouTube/TikTok/Instagram 등)",
+                "criteria4": "잠재적 자리:",
+                "criteria4-desc": "팔로워 < 100명이지만 작품이 뛰어난 경우 (5명 한정)",
+                "trial-title": "📊 2주 체험 기간 (더 많이 참여할수록 더 많은 보상)",
+                "trial-desc1": "수락 후 즉시 2,500 크레딧 획득, 2주 내에 다음 중 2개 작업 완료 시 나머지 2,500 크레딧 획득:",
+                "trial1": "활성 사용",
+                "trial1-desc": "로그인 ≥5회 + 크레딧 ≥80% 사용",
+                "trial2": "콘텐츠 공유",
+                "trial2-desc": "Discord #크리에이터-전시 채널에 ≥2개 작품 게시",
+                "trial3": "추천 결과",
+                "trial3-desc": "≥20회 링크 클릭 또는 ≥2회 등록 획득",
+                "trial-note": "달성하지 못해도 괜찮습니다: 기본 체험 자격 유지 및 커미션 획득 계속!",
+                "commission-title": "💰 커미션 규칙 (간단하고 투명)",
+                "commission1": "당신의 링크를 통한 구독 → 즉시 20% 커미션",
+                "commission2": "동일 사용자 12개월 내 갱신 → 지속적 커미션",
+                "commission3": "주간 청구 업데이트 → 월별 인출 (최소 $50)",
+                "commission4": "30일 잠금 기간 → 사기 방지, 크리에이터 수익 보호",
+                "commission5": "제외 지역: IN/PK/BD/KZ 주문은 집계되지 않음",
+                "apply-title": "지금 지원 (30자리 한정)",
+                "form-discord": "디스코드 사용자명 *",
+                "form-email": "이메일 *",
+                "form-select": "주요 플랫폼을 선택하세요",
+                "form-work1": "작품 링크 1 *",
+                "form-work2": "작품 링크 2 *",
+                "form-work3": "작품 링크 3 *",
+                "form-social": "소셜 미디어 증명 (선택사항)",
+                "form-motivation": "동기 (한 문장) *",
+                "form-submit": "지원서 제출 - 48시간 내 응답"
+            },
+            ja: {
+                "title": "AIReel クリエイタープログラム",
+                "subtitle": "🚀 30名限定 | 先着順 | $50相当のコンピューティングパワーを即時獲得",
+                "spots-left": "残り9名のみ！",
+                "images-title": "クリエーター作品展示",
+                "image1-title": "居心地の良いゲームパーティー",
+                "image1-desc": "フルーツの友達がビデオゲームを楽しむAI生成の室内ゲームシーン、喜びと温かさに満ちています。",
+                "image2-title": "クリスマスの夜空の旅",
+                "image2-desc": "サンタクロースがオーロラに満ちた夜空をソリで駆け、街にプレゼントを届けます。",
+                "image3-title": "ポルトガルスーパーマーケットの日常",
+                "image3-desc": "スーパーマーケットのレジ係クリスティアーノが顧客のために会計中、AI生成の実生活シーンです。",
+                "benefits-title": "🎉 独占クリエーター特典",
+                "benefit1-title": "5,000 クリエジット",
+                "benefit1-desc": "$50相当のAIコンピューティングパワー、有効期限なし、50本以上の高品質ビデオを生成可能",
+                "benefit2-title": "20% プロモーションコミッション",
+                "benefit2-desc": "初回購入 + 最大12ヶ月の更新コミッション、すべてのサブスクリプションティアに適用",
+                "benefit3-title": "独占クリエーターステータス",
+                "benefit3-desc": "独占Discordロール + ウェブサイト「設立クリエーター」展示 + 新機能早期アクセス",
+                "deep-feeling-btn": "今すぐクリエータープログラムに参加",
+                "apply-title": "今すぐ応募（30名限定）",
+                "form-discord": "Discord ユーザー名 *",
+                "form-email": "メールアドレス *",
+                "form-select": "メインプラットフォームを選択してください",
+                "form-work1": "作品リンク 1 *",
+                "form-work2": "作品リンク 2 *",
+                "form-work3": "作品リンク 3 *",
+                "form-social": "ソーシャルメディア証明（オプション）",
+                "form-motivation": "動機（一言） *",
+                "form-submit": "応募を提出 - 48時間以内に返信"
+            },
+            it: {
+                "title": "Programma Creatori AIReel",
+                "subtitle": "🚀 Limitato a 30 Creatori | Primo arrivato, primo servito | Ottieni subito $50 di potenza di calcolo",
+                "spots-left": "Solo 9 posti rimasti!",
+                "images-title": "Mostra Opere dei Creatori",
+                "image1-title": "Festa di Giochi Accogliente",
+                "image1-desc": "Scena di gioco al coperto generata dall'IA con amici frutta che giocano ai videogiochi, piena di gioia e calore.",
+                "image2-title": "Viaggio nel Cielo Natalizio",
+                "image2-desc": "Babbo Natale cavalca una slitta attraverso il cielo notturno pieno di aurore, consegnando regali alla città sottostante.",
+                "image3-title": "Quotidiano Supermercato Portoghese",
+                "image3-desc": "Cassiere del supermercato Cristiano al checkout per i clienti, mostra scene di vita reale generate dall'IA.",
+                "benefits-title": "🎉 Benefici Esclusivi per i Creatori",
+                "benefit1-title": "5.000 Crediti di Creazione",
+                "benefit1-desc": "$50 di potenza di calcolo AI, senza scadenza, può generare 50+ video di alta qualità",
+                "benefit2-title": "20% Commissione di Promozione",
+                "benefit2-desc": "Primo acquisto + fino a 12 mesi di commissione di rinnovo, si applica a tutti i livelli di abbonamento",
+                "benefit3-title": "Stato Creatore Esclusivo",
+                "benefit3-desc": "Ruolo Discord esclusivo + Mostra 'Creatore Fondatore' sul sito web + Accesso anticipato a nuove funzionalità",
+                "deep-feeling-btn": "Unisciti al Programma Creatori Ora",
+                "apply-title": "Candidati Ora (Solo 30 Posti)",
+                "form-discord": "Nome utente Discord *",
+                "form-email": "Email *",
+                "form-select": "Seleziona la tua piattaforma principale",
+                "form-work1": "Link Lavoro 1 *",
+                "form-work2": "Link Lavoro 2 *",
+                "form-work3": "Link Lavoro 3 *",
+                "form-social": "Prova Social Media (Opzionale)",
+                "form-motivation": "Motivazione (Una frase) *",
+                "form-submit": "Invia Domanda - Risposta entro 48 ore"
+            },
+            ar: {
+                "title": "برنامج AIReel للمبدعين",
+                "subtitle": "🚀 محدود لـ 30 مبدعًا | أولوية للحضور | احصل فورًا على قوة حوسبة بقيمة 50 دولارًا",
+                "spots-left": "بقي 9 أماكن فقط!",
+                "images-title": "عرض أعمال المبدعين",
+                "image1-title": "حفلة ألعاب دافئة",
+                "image1-desc": "مشهد ألعاب داخلية منشأ بالذكاء الاصطناعي مع أصدقاء فاكهة يلعبون ألعاب الفيديو، مليء بالفرح والدفء.",
+                "image2-title": "رحلة في سماء عيد الميلاد",
+                "image2-desc": "سانتا كلوز يركب مزلقة عبر السماء الليلية المليئة بالأضواء الشمالية، ويقدم الهدايا للبلدة أدناه.",
+                "image3-title": "يوميات سوبرماركت برتغالي",
+                "image3-desc": "كاشير السوبرماركت كريستيانو يقوم بالدفع للعملاء، يُظهر مشاهد حياة حقيقية منشأة بالذكاء الاصطناعي.",
+                "benefits-title": "🎉 مزايا حصرية للمبدعين",
+                "benefit1-title": "5000 رصيد إبداعي",
+                "benefit1-desc": "قوة حوسبة ذكاء اصطناعي بقيمة 50 دولارًا، لا تنتهي صلاحيتها، يمكنها إنشاء 50+ فيديو عالي الجودة",
+                "benefit2-title": "20% عمولة ترويج",
+                "benefit2-desc": "الشراء الأول + حتى 12 شهرًا من عمولة التجديد، تنطبق على جميع مستويات الاشتراك",
+                "benefit3-title": "حالة مبدع حصرية",
+                "benefit3-desc": "دور Discord حصري + عرض 'المبدع المؤسس' على الموقع + وصول مبكر لميزات جديدة",
+                "deep-feeling-btn": "انضم لبرنامج المبدعين الآن",
+                "apply-title": "قدم الآن (30 مكان فقط)",
+                "form-discord": "اسم مستخدم Discord *",
+                "form-email": "البريد الإلكتروني *",
+                "form-select": "الرجاء اختيار منصتك الرئيسية",
+                "form-work1": "رابط العمل 1 *",
+                "form-work2": "رابط العمل 2 *",
+                "form-work3": "رابط العمل 3 *",
+                "form-social": "إثبات وسائل التواصل الاجتماعي (اختياري)",
+                "form-motivation": "الدافع (جملة واحدة) *",
+                "form-submit": "قدم الطلب - الرد خلال 48 ساعة"
+            }
+        };
+
+        // 语言切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            let currentLang = 'zh';
+            
+            // 设置语言
+            function setLanguage(lang) {
+                currentLang = lang;
+                
+                // 更新按钮状态
+                langButtons.forEach(btn => {
+                    if (btn.dataset.lang === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                // 更新页面内容
+                document.querySelectorAll('[data-lang-key]').forEach(element => {
+                    const key = element.getAttribute('data-lang-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.placeholder = translations[lang][key];
+                        } else if (element.tagName === 'OPTION') {
+                            element.textContent = translations[lang][key];
+                        } else {
+                            // 处理换行符
+                            const text = translations[lang][key];
+                            if (text.includes('<br>')) {
+                                element.innerHTML = text;
+                            } else {
+                                element.textContent = text;
+                            }
+                        }
+                    }
+                });
+                
+                // 更新页面语言属性
+                document.documentElement.lang = lang;
+                
+                // 如果是阿拉伯语，设置从右到左
+                if (lang === 'ar') {
+                    document.body.style.direction = 'rtl';
+                    document.body.style.textAlign = 'right';
+                } else {
+                    document.body.style.direction = 'ltr';
+                    document.body.style.textAlign = 'left';
+                }
+                
+                // 更新表单占位符
+                updateFormPlaceholders(lang);
+            }
+            
+            // 为语言按钮添加点击事件
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.dataset.lang;
+                    setLanguage(lang);
+                    
+                    // 添加简单的切换动画
+                    document.body.style.opacity = 0.8;
+                    setTimeout(() => {
+                        document.body.style.opacity = 1;
+                    }, 200);
+                });
+            });
+            
+            // 深情按钮点击跳转到表单
+            document.getElementById('deepFeelingBtn').addEventListener('click', function() {
+                document.getElementById('applyForm').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // 添加视觉反馈
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // 表单提交处理
+            document.getElementById('applicationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 收集表单数据
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // 简单验证
+                if (!data.discord_id || !data.email || !data.work1 || !data.motivation) {
+                    const errorMsg = {
+                        zh: '请填写所有必填字段！',
+                        en: 'Please fill in all required fields!',
+                        ko: '모든 필수 필드를 작성해 주세요!',
+                        ja: 'すべての必須フィールドに入力してください！',
+                        it: 'Si prega di compilare tutti i campi obbligatori!',
+                        ar: 'يرجى ملء جميع الحقول المطلوبة!'
+                    };
+                    alert(errorMsg[currentLang] || errorMsg.en);
+                    return;
+                }
+                
+                // 模拟提交
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                const loadingText = {
+                    zh: '<i class="fas fa-spinner fa-spin"></i> 提交中...',
+                    en: '<i class="fas fa-spinner fa-spin"></i> Submitting...',
+                    ko: '<i class="fas fa-spinner fa-spin"></i> 제출 중...',
+                    ja: '<i class="fas fa-spinner fa-spin"></i> 送信中...',
+                    it: '<i class="fas fa-spinner fa-spin"></i> Invio in corso...',
+                    ar: '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...'
+                };
+                
+                submitBtn.innerHTML = loadingText[currentLang] || loadingText.en;
+                submitBtn.disabled = true;
+                
+                // 模拟API调用延迟
+                setTimeout(() => {
+                    const successMsg = {
+                        zh: `感谢您的申请，${data.discord_id}！我们将在48小时内通过${data.email}与您联系。`,
+                        en: `Thank you for your application, ${data.discord_id}! We'll contact you at ${data.email} within 48 hours.`,
+                        ko: `${data.discord_id}님, 지원해 주셔서 감사합니다! 48시간 내에 ${data.email}로 연락드리겠습니다.`,
+                        ja: `${data.discord_id}様、ご応募いただきありがとうございます！48時間以内に${data.email}にご連絡いたします。`,
+                        it: `Grazie per la tua candidatura, ${data.discord_id}! Ti contatteremo a ${data.email} entro 48 ore.`,
+                        ar: `شكرًا لتقديمك، ${data.discord_id}! سنتصل بك على ${data.email} في غضون 48 ساعة.`
+                    };
+                    
+                    alert(successMsg[currentLang] || successMsg.en);
+                    
+                    // 重置表单
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // 更新进度条（模拟申请增加）
+                    const progressBar = document.querySelector('.progress-bar');
+                    const currentWidth = parseFloat(progressBar.style.width) || 70;
+                    if (currentWidth < 100) {
+                        progressBar.style.width = `${currentWidth + 3.33}%`;
+                    }
+                    
+                    // 更新剩余名额
+                    const spotsLeft = document.querySelector('[data-lang-key="spots-left"]');
+                    if (spotsLeft) {
+                        const currentText = spotsLeft.textContent;
+                        const matches = currentText.match(/\d+/);
+                        if (matches) {
+                            const currentSpots = parseInt(matches[0]);
+                            if (currentSpots > 1) {
+                                const spotsText = {
+                                    zh: `仅剩 ${currentSpots - 1} 个名额！`,
+                                    en: `Only ${currentSpots - 1} spots left!`,
+                                    ko: `${currentSpots - 1}자리 남았습니다!`,
+                                    ja: `残り${currentSpots - 1}名のみ！`,
+                                    it: `Solo ${currentSpots - 1} posti rimasti!`,
+                                    ar: `بقي ${currentSpots - 1} أماكن فقط!`
+                                };
+                                spotsLeft.textContent = spotsText[currentLang] || spotsText.en;
+                            } else if (currentSpots === 1) {
+                                const fullText = {
+                                    zh: '名额已满！',
+                                    en: 'All spots filled!',
+                                    ko: '모든 자리가 찼습니다!',
+                                    ja: 'すべての席が埋まりました！',
+                                    it: 'Tutti i posti sono stati occupati!',
+                                    ar: 'تم ملء جميع الأماكن!'
+                                };
+                                spotsLeft.textContent = fullText[currentLang] || fullText.en;
+                                document.querySelector('.cta-button').disabled = true;
+                                
+                                const btnText = {
+                                    zh: '名额已满',
+                                    en: 'All Spots Filled',
+                                    ko: '모든 자리 찼음',
+                                    ja: 'すべての席が埋まりました',
+                                    it: 'Tutti i posti occupati',
+                                    ar: 'تم ملء جميع الأماكن'
+                                };
+                                document.querySelector('.cta-button').innerHTML = btnText[currentLang] || btnText.en;
+                                document.querySelector('.cta-button').style.opacity = '0.7';
+                                document.querySelector('.cta-button').style.cursor = 'not-allowed';
+                            }
+                        }
+                    }
+                }, 1500);
+            });
+            
+            // 初始化表单占位符
+            function updateFormPlaceholders(lang) {
+                const placeholders = {
+                    zh: {
+                        discord_id: "用户名#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "为什么想加入我们的多模型 AI 平台？"
+                    },
+                    en: {
+                        discord_id: "yourname#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "Why do you want to join our multi-model AI platform?"
+                    },
+                    ko: {
+                        discord_id: "사용자명#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "당신은 왜 우리의 멀티 모델 AI 플랫폼에 참여하고 싶나요?"
+                    },
+                    ja: {
+                        discord_id: "ユーザー名#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "なぜ私たちのマルチモデルAIプラットフォームに参加したいですか？"
+                    },
+                    it: {
+                        discord_id: "nomeutente#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "Perché vuoi unirti alla nostra piattaforma AI multi-modello?"
+                    },
+                    ar: {
+                        discord_id: "اسم_المستخدم#1234",
+                        email: "your.email@example.com",
+                        work1: "https://twitter.com/your-work",
+                        work2: "https://youtube.com/your-video",
+                        work3: "https://your-portfolio.com",
+                        social_proof: "https://imgur.com/your-screenshot",
+                        motivation: "لماذا تريد الانضمام إلى منصة الذكاء الاصطناعي متعددة النماذج الخاصة بنا؟"
+                    }
+                };
+                
+                if (placeholders[lang]) {
+                    document.getElementById('discord_id').placeholder = placeholders[lang].discord_id;
+                    document.getElementById('email').placeholder = placeholders[lang].email;
+                    document.getElementById('work1').placeholder = placeholders[lang].work1;
+                    document.getElementById('work2').placeholder = placeholders[lang].work2;
+                    document.getElementById('work3').placeholder = placeholders[lang].work3;
+                    document.getElementById('social_proof').placeholder = placeholders[lang].social_proof;
+                    document.getElementById('motivation').placeholder = placeholders[lang].motivation;
+                }
+            }
+            
+            // 分享功能
+            const currentUrl = window.location.href;
+            
+            // 复制链接
+            document.getElementById('copyLinkBtn').addEventListener('click', function() {
+                navigator.clipboard.writeText(currentUrl).then(() => {
+                    const originalText = this.innerHTML;
+                    const copiedText = {
+                        zh: '<i class="fas fa-check"></i> 已复制',
+                        en: '<i class="fas fa-check"></i> Copied',
+                        ko: '<i class="fas fa-check"></i> 복사됨',
+                        ja: '<i class="fas fa-check"></i> コピーしました',
+                        it: '<i class="fas fa-check"></i> Copiato',
+                        ar: '<i class="fas fa-check"></i> تم النسخ'
+                    };
+                    this.innerHTML = copiedText[currentLang] || copiedText.en;
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 2000);
+                });
+            });
+            
+            // 分享到Twitter
+            document.getElementById('shareTwitterBtn').addEventListener('click', function() {
+                const shareText = {
+                    zh: "加入AIReel创作者计划，获得专属福利和佣金！",
+                    en: "Join the AIReel Creator Program for exclusive benefits and commissions!",
+                    ko: "AIReel 크리에이터 프로그램에 참여하여 독점 혜택과 커미션을 받으세요!",
+                    ja: "AIReelクリエイタープログラムに参加して、独占特典とコミッションを獲得しましょう！",
+                    it: "Unisciti al Programma Creatori AIReel per benefici e commissioni esclusive!",
+                    ar: "انضم إلى برنامج AIReel للمبدعين للحصول على فوائد وعمولات حصرية!"
+                };
+                const text = encodeURIComponent(shareText[currentLang] || shareText.en);
+                window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(currentUrl)}`, '_blank');
+            });
+            
+            // 分享到WhatsApp
+            document.getElementById('shareWhatsappBtn').addEventListener('click', function() {
+                const shareText = {
+                    zh: "加入AIReel创作者计划，获得专属福利和佣金！",
+                    en: "Join the AIReel Creator Program for exclusive benefits and commissions!",
+                    ko: "AIReel 크리에이터 프로그램에 참여하여 독점 혜택과 커미션을 받으세요!",
+                    ja: "AIReelクリエイタープログラムに参加して、独占特典とコミッションを獲得しましょう！",
+                    it: "Unisciti al Programma Creatori AIReel per benefici e commissioni esclusive!",
+                    ar: "انضم إلى برنامج AIReel للمبدعين للحصول على فوائد وعمولات حصرية!"
+                };
+                const text = encodeURIComponent(shareText[currentLang] || shareText.en + " " + currentUrl);
+                window.open(`https://wa.me/?text=${text}`, '_blank');
+            });
+            
+            // 分享到Telegram
+            document.getElementById('shareTelegramBtn').addEventListener('click', function() {
+                const shareText = {
+                    zh: "加入AIReel创作者计划，获得专属福利和佣金！",
+                    en: "Join the AIReel Creator Program for exclusive benefits and commissions!",
+                    ko: "AIReel 크리에이터 프로그램에 참여하여 독점 혜택과 커미션을 받으세요!",
+                    ja: "AIReelクリエイタープログラムに参加して、独占特典とコミッションを獲得しましょう！",
+                    it: "Unisciti al Programma Creatori AIReel per benefici e commissioni esclusive!",
+                    ar: "انضم إلى برنامج AIReel للمبدعين للحصول على فوائد وعمولات حصرية!"
+                };
+                const text = encodeURIComponent(shareText[currentLang] || shareText.en);
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${text}`, '_blank');
+            });
+            
+            // 初始设置
+            setLanguage('zh');
+        });
+    </script>
+</body>
+</html>
